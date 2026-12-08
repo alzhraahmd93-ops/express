@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: 93b034eb-3143-43d4-841a-6a420d977c1e
+
+dependencies:
+  collections:
+    8349800-473dfb41-7478-48a8-aed0-0a75d4530512:
+      name: export
+      path: ../postman/.dependencies/collections/export
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

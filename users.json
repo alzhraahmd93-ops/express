@@ -1,0 +1,10 @@
+{
+  "users": {
+    "1": {
+      "id": 1,
+      "name": "Ahmed",
+      "age": 22,
+      "email": "ahmed2@gmail.com"
+    }
+  }
+}

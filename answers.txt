@@ -1,0 +1,59 @@
+Q1: What is Node.js Event Loop?
+
+The Event Loop is an important part of Node.js that allows it to handle asynchronous operations. It checks if the Call Stack is empty and then executes the callbacks that are ready to run. This helps Node.js perform different tasks without waiting for each operation to finish
+
+
+
+ Q2: What is Libuv and its role?
+
+Libuv is a library used by Node.js to handle asynchronous operations. It provides the Event Loop and Thread Pool. It also helps with file system operations, networking, and other background tasks
+
+
+ Q3: How Node.js handles asynchronous operations under the hood?
+
+When Node.js starts an asynchronous operation, it does not wait for it to finish. Instead, it continues executing the remaining code. The operation is handled by the operating system or Libuv Thread Pool when needed. When it is completed, its callback is scheduled to be executed by the Event Loop
+
+
+
+Q4: Difference between Call Stack, Event Queue, and Event Loop?
+
+- Call Stack: Keeps track of the functions currently being executed
+- Event Queue: Holds callbacks that are waiting to be executed
+- Event Loop: Checks the Call Stack and allows ready callbacks to run when the Call Stack is empty
+
+These three parts work together to handle asynchronous operations in Node.js
+
+
+ Q5: Node.js Thread Pool and how to set its size?
+
+The Thread Pool is a group of worker threads used by Libuv to handle certain operations in the background, such as file system and some cryptographic operations.
+
+The default size is 4 threads. We can change it using the `UV_THREADPOOL_SIZE` environment variable before starting the application.
+
+Example:
+
+```bash
+UV_THREADPOOL_SIZE=8 node server.js
+```
+
+
+
+ Q6: Blocking vs Non-blocking code execution?
+
+Blocking: The program waits until the current operation finishes before executing the next code
+
+Non-blocking: The program continues executing other tasks without waiting for the current operation to finish.
+
+Example:
+
+js
+// Blocking
+const data = fs.readFileSync("file.txt", "utf8");
+
+// Non-blocking
+fs.readFile("file.txt", "utf8", (err, data) => {
+    if (err) throw err;
+    console.log(data);
+});
+
+

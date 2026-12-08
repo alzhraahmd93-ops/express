@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/user/1
+method: DELETE
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Ahmed Mohamed\",\r
+
+    \    \"age\": 25\r
+
+    }"
+order: 2000
